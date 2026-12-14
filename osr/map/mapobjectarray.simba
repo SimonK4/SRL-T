@@ -544,8 +544,14 @@ begin                     //pvp chest at camelot
 end;
 }
 procedure TRSBanks._setupBadBankTPoints();
-begin                     //pvp chest at camelot
-  self.badBankTPoints := [[6924, 36514]];
+begin
+  self.badBankTPoints := [
+  [6924,36514], [8492,36634],[8496,36634],
+  [8648,36686],[8648,36678],[8648,36670],
+  [8648,36662],[8648,36654],[8496,36636],
+  [8652,36676],[8652,36660],[8492,36636],
+  [8652,36668],[8652,36652]
+    ];
 end;
 
 procedure TRSBanks._SetupMapObjects(Objects: TRSObjectJSONParser = Objects; NPCs: TRSNPCJSONParser = NPCs);
