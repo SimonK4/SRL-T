@@ -1134,11 +1134,10 @@ Method used to get the closest Point to the Player out of a TPA.
 function TRSWalkerV2.GetClosestPointEx(me: TPoint; destinations: TPointArray; out path: TPointArray): TPoint; overload;
 var
   shortPaths: T2DPointArray;
-  shortest, dist: Int32;
   destination: TPoint;
 begin
   me := Self.Position();
-  shortest := $FFFFFF;
+  destinations.sort(me);
 
   for destination in destinations do
   begin
@@ -1148,23 +1147,10 @@ begin
       Continue;
     end;
 
-    if path = [] then Continue;
-
-    dist := Floor(path.TotalDistance());
-    if dist < shortest then
-    begin
-      shortPaths := [path];
-      shortest := dist;
-    end
-    else if dist = shortest then
-      shortPaths += path;
-
-    path := [];
+    if path <> [] then break;
   end;
 
-  if shortPaths = [] then
-    Exit(destinations.NearestPoint(me));
-
+  shortPaths := [path];
   path := shortPaths.RandomValue();
 
   Result := shortPaths.RandomValue().Last();

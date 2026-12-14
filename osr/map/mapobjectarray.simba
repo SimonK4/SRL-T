@@ -529,15 +529,30 @@ var
 type
   TRSBanks = record
     MapObjects: PRSMapObjectArray;
+    badBankTPoints:tpointArray;
 
     ObjectsCache: TRSObjectV2Array;
     NPCsCache: TRSNPCV2Array;
   end;
 
+// if for some reason you want to access a bad bank
+// then simply override it in your script.
+{
+procedure TRSBanks._setupBadBankTPoints(); override;
+begin                     //pvp chest at camelot
+  exit; // exits without doing anything
+end;
+}
+procedure TRSBanks._setupBadBankTPoints();
+begin                     //pvp chest at camelot
+  self.badBankTPoints := [[6924, 36514]];
+end;
+
 procedure TRSBanks._SetupMapObjects(Objects: TRSObjectJSONParser = Objects; NPCs: TRSNPCJSONParser = NPCs);
 var
-  i: Int32;
+  i,x: Int32;
 begin
+  self._setupBadBankTPoints();
   if Objects <> [] then
   begin
     Self.ObjectsCache := Objects.GetAllByAction('Bank');
@@ -545,6 +560,9 @@ begin
 
     for i := 0 to High(Self.ObjectsCache) do
     begin
+      for x:=0 to high(self.badBankTPoints) do
+        if self.ObjectsCache[i].Coordinates.Contains(self.badBankTPoints[x]) then
+          continue(2);
       Self.ObjectsCache[i].Filter.Finder := False;
       Self.MapObjects += @Self.ObjectsCache[i];
     end;
@@ -555,6 +573,9 @@ begin
     Self.NPCsCache := NPCs.GetAllByAction('Bank');
     for i := 0 to High(Self.NPCsCache)  do
     begin
+      for x:=0 to high(self.badBankTPoints) do
+        if self.NPCsCache[i].Coordinates.Contains(self.badBankTPoints[x]) then
+          continue(2);
       Self.NPCsCache[i].Filter.Finder := False;
       Self.MapObjects += @Self.NPCsCache[i];
     end;
