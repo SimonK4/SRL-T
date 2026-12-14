@@ -1149,10 +1149,7 @@ begin
     end;
 
     if path <> [] then
-    begin
-      result := destination;
-      break;
-    end;
+      exit(destination);
   end;
 
   Result := destinations.NearestPoint(me);
