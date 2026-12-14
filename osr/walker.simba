@@ -1133,27 +1133,29 @@ Method used to get the closest Point to the Player out of a TPA.
 
 function TRSWalkerV2.GetClosestPointEx(me: TPoint; destinations: TPointArray; out path: TPointArray): TPoint; overload;
 var
-  shortPaths: T2DPointArray;
   destination: TPoint;
 begin
   me := Self.Position();
   destinations.sort(me);
+  path := [];
 
   for destination in destinations do
   begin
     try
       path := Self.WebGraph^.PathBetweenEx(me, destination, 0, 4);
     except
+      path := [];
       Continue;
     end;
 
-    if path <> [] then break;
+    if path <> [] then
+    begin
+      result := destination;
+      break;
+    end;
   end;
 
-  shortPaths := [path];
-  path := shortPaths.RandomValue();
-
-  Result := shortPaths.RandomValue().Last();
+  Result := destinations.NearestPoint(me);
 end;
 
 function TRSWalkerV2.GetClosestPointEx(me: TPoint; destinations: TPointArray): TPoint; overload;
