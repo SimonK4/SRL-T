@@ -539,7 +539,7 @@ type
 // then simply override it in your script.
 {
 procedure TRSBanks._setupBadBankTPoints(); override;
-begin                     //pvp chest at camelot
+begin
   exit; // exits without doing anything
 end;
 }
